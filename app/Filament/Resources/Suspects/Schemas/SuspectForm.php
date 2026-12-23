@@ -5,6 +5,8 @@ namespace App\Filament\Resources\Suspects\Schemas;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\TimePicker;
+use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
@@ -18,7 +20,7 @@ class SuspectForm
                 ->columnSpanFull()
                 ->columns(2)
                 ->schema([
-                    Select::make('forensicCase_id')
+                    Select::make('forensic_case_id')
                         ->relationship('forensicCase', 'case_id')
                         ->required()
                         ->createOptionForm([
@@ -32,9 +34,16 @@ class SuspectForm
                         ->required(),
                     TextInput::make('offense')
                         ->required(),
-                    DatePicker::make('date')
-                        ->label('Date/Time of Seizure')
-                        ->required(),
+                    Group::make()
+                        ->columns(2)
+                        ->schema([
+                            DatePicker::make('date')
+                                ->label('Date of Seizure')
+                                ->required(),
+                            TimePicker::make('time')
+                                ->label('Time of Seizure')
+                                ->required(),
+                                ]),
                     TextInput::make('location_of_seizure')
                         ->required(),
                 ])

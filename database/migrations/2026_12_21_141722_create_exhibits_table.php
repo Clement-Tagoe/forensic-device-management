@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('suspect_id');
             $table->string('item_description');
-            $table->string('model');
-            $table->string('serial_no');
-            $table->string('imei');
+            $table->string('model')->nullable();
+            $table->string('serial_no')->nullable();
+            $table->string('imei')->nullable();
             $table->timestamps();
         });
     }

@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('company_name');
             $table->string('offense');
             $table->date('date');
+            $table->time('time');
             $table->string('location_of_seizure');
             $table->timestamps();
         });

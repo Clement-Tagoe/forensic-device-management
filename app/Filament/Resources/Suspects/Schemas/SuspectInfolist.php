@@ -11,8 +11,8 @@ class SuspectInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('forensic_case_id')
-                    ->numeric(),
+                TextEntry::make('forensicCase.case_id')
+                    ->label('Forensic Case ID'),
                 TextEntry::make('suspect_name')
                     ->placeholder('-'),
                 TextEntry::make('company_name'),

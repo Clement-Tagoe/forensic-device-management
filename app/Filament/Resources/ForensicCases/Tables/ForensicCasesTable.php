@@ -18,6 +18,16 @@ class ForensicCasesTable
                 TextColumn::make('case_id')
                     ->label('Case ID')
                     ->searchable(),
+                TextColumn::make('suspects_count')
+                    ->label('Suspects')
+                    ->counts('suspects')
+                    ->badge()
+                    ->sortable(),
+                TextColumn::make('exhibits_count')
+                    ->label('Exhibits')
+                    ->counts('exhibits')
+                    ->badge()
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

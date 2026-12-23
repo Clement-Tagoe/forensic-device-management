@@ -11,7 +11,8 @@ class ForensicCaseInfolist
     {
         return $schema
             ->components([
-                TextEntry::make('case_id'),
+                TextEntry::make('case_id')
+                    ->label('Case ID'),
                 TextEntry::make('created_at')
                     ->dateTime()
                     ->placeholder('-'),

@@ -11,6 +11,7 @@ use App\Filament\Resources\Suspects\Schemas\SuspectInfolist;
 use App\Filament\Resources\Suspects\Tables\SuspectsTable;
 use App\Models\Suspect;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -22,7 +23,11 @@ class SuspectResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::SquaresPlus;
 
+    protected static string | UnitEnum | null $navigationGroup = 'Lab';
+
     protected static ?string $recordTitleAttribute = 'company_name';
+
+    protected static ?int $navigationSort = 2;
 
     public static function form(Schema $schema): Schema
     {
