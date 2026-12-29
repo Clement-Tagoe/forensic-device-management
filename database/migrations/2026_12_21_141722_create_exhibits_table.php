@@ -19,6 +19,9 @@ return new class extends Migration
             $table->string('serial_no')->nullable();
             $table->string('imei')->nullable();
             $table->timestamps();
+            $table->softDeletes();
+            $table->userstamps();
+            $table->userstampSoftDeletes();
         });
     }
 

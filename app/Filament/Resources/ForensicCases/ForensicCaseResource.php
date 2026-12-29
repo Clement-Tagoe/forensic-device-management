@@ -6,6 +6,7 @@ use App\Filament\Resources\ForensicCases\Pages\CreateForensicCase;
 use App\Filament\Resources\ForensicCases\Pages\EditForensicCase;
 use App\Filament\Resources\ForensicCases\Pages\ListForensicCases;
 use App\Filament\Resources\ForensicCases\Pages\ViewForensicCase;
+use App\Filament\Resources\ForensicCases\RelationManagers\SuspectsRelationManager;
 use App\Filament\Resources\ForensicCases\Schemas\ForensicCaseForm;
 use App\Filament\Resources\ForensicCases\Schemas\ForensicCaseInfolist;
 use App\Filament\Resources\ForensicCases\Tables\ForensicCasesTable;
@@ -48,7 +49,7 @@ class ForensicCaseResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            SuspectsRelationManager::class,
         ];
     }
 

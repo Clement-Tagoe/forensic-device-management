@@ -6,6 +6,7 @@ use App\Filament\Resources\Suspects\Pages\CreateSuspect;
 use App\Filament\Resources\Suspects\Pages\EditSuspect;
 use App\Filament\Resources\Suspects\Pages\ListSuspects;
 use App\Filament\Resources\Suspects\Pages\ViewSuspect;
+use App\Filament\Resources\Suspects\RelationManagers\ExhibitsRelationManager;
 use App\Filament\Resources\Suspects\Schemas\SuspectForm;
 use App\Filament\Resources\Suspects\Schemas\SuspectInfolist;
 use App\Filament\Resources\Suspects\Tables\SuspectsTable;
@@ -47,7 +48,7 @@ class SuspectResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ExhibitsRelationManager::class,
         ];
     }
 

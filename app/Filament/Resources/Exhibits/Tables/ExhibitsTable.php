@@ -24,6 +24,7 @@ class ExhibitsTable
                 TextColumn::make('serial_no')
                     ->searchable(),
                 TextColumn::make('imei')
+                    ->label('IMEI')
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()

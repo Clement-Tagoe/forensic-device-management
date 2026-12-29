@@ -19,6 +19,9 @@ return new class extends Migration
             $table->time('time_ended');
             $table->longText('outcome');
             $table->timestamps();
+            $table->softDeletes();
+            $table->userstamps();
+            $table->userstampSoftDeletes();
         });
     }
 

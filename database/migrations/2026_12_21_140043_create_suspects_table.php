@@ -21,6 +21,9 @@ return new class extends Migration
             $table->time('time');
             $table->string('location_of_seizure');
             $table->timestamps();
+            $table->softDeletes();
+            $table->userstamps();
+            $table->userstampSoftDeletes();
         });
     }
 

@@ -15,6 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('case_id')->unique();
             $table->timestamps();
+            $table->softDeletes();
+            $table->userstamps();
+            $table->userstampSoftDeletes();
         });
     }
 
