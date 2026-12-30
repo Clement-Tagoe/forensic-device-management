@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Support\Enums\TextSize;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -22,11 +23,13 @@ class ForensicCasesTable
                     ->label('Suspects')
                     ->counts('suspects')
                     ->badge()
+                    ->size(TextSize::Large)
                     ->sortable(),
                 TextColumn::make('exhibits_count')
                     ->label('Exhibits')
                     ->counts('exhibits')
                     ->badge()
+                    ->size(TextSize::Large)
                     ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()

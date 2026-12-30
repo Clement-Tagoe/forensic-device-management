@@ -26,6 +26,23 @@ class ExhibitForm
                         TextInput::make('serial_no'),
                         TextInput::make('imei')
                             ->label('IMEI'),
+                        Select::make('status')
+                            ->options([
+                                'pending' => 'Pending',
+                                'ongoing' => 'Activity Ongoing',
+                                'completed' => 'Completed',
+                                
+                            ]),
+                        Select::make('location')
+                            ->options([
+                                'storage' => 'Storage',
+                                'workstation' => 'Work Station',
+                            ]),
+                        Select::make('user_id')
+                            ->relationship('Assignee', 'name')
+                            ->label('Assigned To')
+                            ->searchable()
+                            ->preload()
                 ])
             ]);
     }

@@ -18,6 +18,9 @@ return new class extends Migration
             $table->string('model')->nullable();
             $table->string('serial_no')->nullable();
             $table->string('imei')->nullable();
+            $table->string('status');
+            $table->string('location');
+            $table->foreignId('user_id')->nullable();
             $table->timestamps();
             $table->softDeletes();
             $table->userstamps();

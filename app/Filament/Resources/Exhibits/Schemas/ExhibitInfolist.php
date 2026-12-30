@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Exhibits\Schemas;
 
+use Dom\Text;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\Section;
@@ -19,7 +20,14 @@ class ExhibitInfolist
                         TextEntry::make('item_description'),
                         TextEntry::make('model'),
                         TextEntry::make('serial_no'),
-                        TextEntry::make('imei'),
+                        TextEntry::make('imei')
+                            ->label('IMEI'),
+                        TextEntry::make('status')
+                            ->badge(),
+                        TextEntry::make('location')
+                            ->badge(),
+                        TextEntry::make('assignee.name')
+                            ->label('Assigned To'),
                     ])->columns(3)->columnSpanFull(),
 
                 Section::make()

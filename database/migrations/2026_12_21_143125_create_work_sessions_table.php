@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('work_sessions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id');
+            $table->foreignId('exhibit_id');
             $table->string('activity');
-            $table->time('time_started');
-            $table->time('time_ended');
-            $table->longText('outcome');
+            $table->time('time_started')->nullable();
+            $table->time('time_ended')->nullable();
+            $table->longText('outcome')->nullable();
             $table->timestamps();
             $table->softDeletes();
             $table->userstamps();

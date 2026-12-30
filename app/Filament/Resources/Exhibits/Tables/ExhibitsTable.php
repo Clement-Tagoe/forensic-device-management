@@ -2,10 +2,12 @@
 
 namespace App\Filament\Resources\Exhibits\Tables;
 
+use Dom\Text;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Support\Enums\TextSize;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -21,11 +23,16 @@ class ExhibitsTable
                     ->searchable(),
                 TextColumn::make('model')
                     ->searchable(),
-                TextColumn::make('serial_no')
-                    ->searchable(),
                 TextColumn::make('imei')
                     ->label('IMEI')
                     ->searchable(),
+                TextColumn::make('status')
+                    ->size(TextSize::Large)
+                    ->badge(),
+                TextColumn::make('location')
+                    ->size(TextSize::Large)
+                    ->badge(),
+                TextColumn::make('assignee.name'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
